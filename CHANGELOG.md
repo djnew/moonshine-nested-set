@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/djnew/moonshine-nested-set/compare/0.3.2...0.4.0) (2026-12-14)
+
+
+### Features
+
+* добавить поддержку MoonShine 5 ([6d913f8](https://github.com/djnew/moonshine-nested-set/commit/6d913f8ecef579b8c9b5eeb2cefdee691d4018c5))
+* добавить поддержку MoonShine 5 ([adfe744](https://github.com/djnew/moonshine-nested-set/commit/adfe7443adb49265f042ab7eaa10968f6107424d))
+
 ## [0.3.2](https://github.com/djnew/moonshine-nested-set/compare/0.3.1...0.3.2) (2026-09-15)
 
 
