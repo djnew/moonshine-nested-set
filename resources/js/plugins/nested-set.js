@@ -75,13 +75,20 @@ export const restoreItem = (event) => {
 const rememberEmptyChildTarget = (group, event, draggedItem) => {
     const key = groupKey(group);
 
-    if (!event || !draggedItem) {
+    if (!draggedItem) {
         pendingEmptyChildTargets.delete(key);
 
         return;
     }
 
-    const pointer = event.touches?.[0] ?? event.changedTouches?.[0] ?? event;
+    const pointer = event?.touches?.[0] ?? event?.changedTouches?.[0] ?? event;
+    if (
+        !Number.isFinite(pointer?.clientX) ||
+        !Number.isFinite(pointer?.clientY)
+    ) {
+        return;
+    }
+
     const target = document
         .elementFromPoint(pointer.clientX, pointer.clientY)
         ?.closest("[data-nested-set-list]");
@@ -126,6 +133,7 @@ export default (url = null, group = null, element = null) => ({
             },
 
             onEnd: async (evt) => {
+                rememberEmptyChildTarget(group, evt.originalEvent, evt.item);
                 const emptyChildTarget = pendingEmptyChildTargets.get(
                     groupKey(group),
                 );

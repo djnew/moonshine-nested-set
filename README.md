@@ -32,7 +32,7 @@ Drag nodes to reorder them or move them between parents. The package persists ev
 | ------------------ | ----------------- |
 | PHP                | 8.4 or newer      |
 | Laravel            | 13.x              |
-| MoonShine          | 4.11 or newer     |
+| MoonShine          | 4.11+ or 5.x      |
 | `kalnoy/nestedset` | 7.x               |
 
 ## Installation

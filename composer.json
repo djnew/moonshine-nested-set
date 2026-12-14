@@ -24,7 +24,7 @@
         "php": ">=8.4",
         "ext-json": "*",
         "kalnoy/nestedset": "^7.0",
-        "moonshine/moonshine": "^4.11",
+        "moonshine/moonshine": "^4.11 || ^5.0",
         "laravel/framework": "^13.0"
     },
     "require-dev": {

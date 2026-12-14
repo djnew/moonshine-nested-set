@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import Sortable from "sortablejs";
 
-import {
+import nestedSet, {
     responseMessage,
     restoreItem,
     showToast,
@@ -99,4 +100,18 @@ test("shows notifications through the MoonShine toast API", () => {
 
     assert.deepEqual(calls, [["Order saved", "success"]]);
     delete global.window;
+});
+
+test("ignores a Sortable move event without pointer coordinates", (t) => {
+    let move;
+    t.mock.method(Sortable, "create", (element, options) => {
+        move = options.onMove;
+        return { el: element, destroy() {} };
+    });
+    const tree = nestedSet(null, "missing-pointer", { dataset: {} });
+    tree.init();
+
+    assert.equal(move({ dragged: {} }, {}), true);
+
+    tree.destroy();
 });
